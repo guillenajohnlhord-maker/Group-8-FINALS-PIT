@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrafficAI | Traffic Overview</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="container-fluid"><div class="row">
+  <aside class="col-lg-2 d-none d-lg-block sidebar p-3">
+    <a href="dashboard.html" class="text-white text-decoration-none fw-bold fs-5 d-block mb-4"><i class="bi bi-signpost-split-fill"></i> TrafficAI</a>
+    <ul class="nav nav-pills flex-column gap-1">
+<li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+<li class="nav-item"><a href="traffic-overview.html" class="nav-link active"><i class="bi bi-car-front me-2"></i>Traffic Overview</a></li>
+<li class="nav-item"><a href="predictions.html" class="nav-link"><i class="bi bi-graph-up-arrow me-2"></i>Predictions</a></li>
+<li class="nav-item"><a href="signals.html" class="nav-link"><i class="bi bi-stoplights me-2"></i>Signal Status</a></li>
+<li class="nav-item"><a href="simulation.html" class="nav-link"><i class="bi bi-play-circle me-2"></i>Simulation</a></li>
+<li class="nav-item"><a href="features.html" class="nav-link"><i class="bi bi-grid me-2"></i>All features</a></li>
+<li class="nav-item"><a href="reports.html" class="nav-link"><i class="bi bi-file-earmark-bar-graph me-2"></i>Reports</a></li>
+<li class="nav-item"><a href="settings.html" class="nav-link"><i class="bi bi-gear me-2"></i>Settings</a></li>
+<li class="nav-item mt-4"><a href="../index.html" class="nav-link"><i class="bi bi-box-arrow-left me-2"></i>Logout</a></li>
+    </ul>
+  </aside>
+  <main class="col-lg-10 p-0 dashboard-main">
+    <nav class="navbar dashboard-topbar shadow-sm px-3">
+      <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-label="Open menu"><i class="bi bi-list"></i></button>
+      <span class="navbar-text fw-semibold d-none d-sm-inline">Traffic Overview</span>
+      <div class="dropdown ms-auto">
+        <a href="#" class="d-flex align-items-center text-decoration-none text-dark dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-person-circle fs-4 me-2 text-brand"></i><span id="userName">Administrator</span><span id="userRole" class="badge text-bg-secondary ms-2">Admin</span></a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="settings.html">Profile</a></li>
+          <li><a class="dropdown-item" href="dashboard.html#tour">Take a tour</a></li>
+          <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="../index.html">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="p-4">
+<h3 class="fw-bold mb-1">Traffic Overview</h3>
+<p class="text-muted mb-4">Network-wide volume, speed and delay for the selected hour, road by road.</p>
+<div class="panel mb-4"><div class="d-flex flex-wrap gap-3 align-items-center">
+  <label class="d-flex align-items-center gap-2">Hour <select id="hour" class="form-select form-select-sm w-auto"></select></label>
+  <label class="d-flex align-items-center gap-2"><input type="checkbox" class="form-check-input mt-0" id="rain"> Heavy rain</label>
+  <label class="d-flex align-items-center gap-2"><input type="checkbox" class="form-check-input mt-0" id="event"> Evening event</label>
+  <button id="exp" class="btn btn-sm btn-brand ms-auto" type="button"><i class="bi bi-download me-1"></i>Export CSV</button></div></div>
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Total volume</div><div class="fs-3 fw-bold" id="sVol">--</div><small class="text-muted">vehicles per hour</small></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Average speed</div><div class="fs-3 fw-bold" id="sSpd">--</div><small class="text-muted" id="uSpd">km/h</small></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Average delay</div><div class="fs-3 fw-bold" id="sDel">--</div><small class="text-muted" id="uDel">seconds per km</small></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Flow efficiency</div><div class="fs-3 fw-bold" id="sEff">--</div><small class="text-muted">of free-flow speed</small></div></div></div>
+</div>
+<div class="row g-4 mb-4">
+  <div class="col-lg-8"><div class="card dashboard-card"><div class="card-header">Road-by-road analysis</div><div class="card-body"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead class="table-light"><tr><th>Road</th><th>Lanes</th><th id="hLim">Limit</th><th>Volume veh/h</th><th id="hDen">Density</th><th id="hSpd">Speed</th><th id="hDel">Delay</th><th>Level</th></tr></thead><tbody id="rows"></tbody></table></div></div></div></div>
+  <div class="col-lg-4"><div class="card dashboard-card"><div class="card-header">Congestion by road</div><div class="card-body" id="roadBars"></div></div></div>
+</div>
+<div class="card dashboard-card mb-2"><div class="card-header">Recurring patterns</div><div class="card-body"><p class="mb-1" id="peaks"></p><p class="text-muted small mb-0">Sample data and a simple rule-based model, not measured traffic or project results.</p></div></div>
+    </div>
+  </main>
+</div></div>
+<div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+  <div class="offcanvas-header"><h5 class="offcanvas-title" id="mobileMenuLabel"><i class="bi bi-signpost-split-fill"></i> TrafficAI</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+  <div class="offcanvas-body"><ul class="nav flex-column">
+<li class="nav-item"><a href="dashboard.html" class="nav-link text-white"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+<li class="nav-item"><a href="traffic-overview.html" class="nav-link text-white"><i class="bi bi-car-front me-2"></i>Traffic Overview</a></li>
+<li class="nav-item"><a href="predictions.html" class="nav-link text-white"><i class="bi bi-graph-up-arrow me-2"></i>Predictions</a></li>
+<li class="nav-item"><a href="signals.html" class="nav-link text-white"><i class="bi bi-stoplights me-2"></i>Signal Status</a></li>
+<li class="nav-item"><a href="simulation.html" class="nav-link text-white"><i class="bi bi-play-circle me-2"></i>Simulation</a></li>
+<li class="nav-item"><a href="features.html" class="nav-link text-white"><i class="bi bi-grid me-2"></i>All features</a></li>
+<li class="nav-item"><a href="reports.html" class="nav-link text-white"><i class="bi bi-file-earmark-bar-graph me-2"></i>Reports</a></li>
+<li class="nav-item"><a href="settings.html" class="nav-link text-white"><i class="bi bi-gear me-2"></i>Settings</a></li>
+<li class="nav-item mt-4"><a href="../index.html" class="nav-link text-white"><i class="bi bi-box-arrow-left me-2"></i>Logout</a></li>
+  </ul></div>
+</div>
+<script src="../assets/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/assistant.js"></script>
+<script>
+let CSV=[];
+const ranges=a=>{const o=[];let s=a[0],p=a[0];for(let i=1;i<=a.length;i++){if(a[i]!==p+1){o.push(s===p?pad(p):pad(s)+' to '+pad(p+1));s=a[i]}p=a[i]}return o.join(', ')};
+function draw(){const h=+$('hour').value,p=predictAll(+$('rain').checked,+$('event').checked);
+ const rr=ROADS.map(r=>{const c=Math.min(1,p[h]/100*r[3]);return{...roadRow(r,c),c}});
+ $('rows').innerHTML=rr.map(r=>`<tr><td>${r.name}</td><td>${r.lanes}</td><td>${spdU(r.limit)}</td><td>${r.vol}</td><td>${Math.round(r.dens*dk())}</td><td>${spdU(r.spd)}</td><td>${Math.round(r.delay*dk())}</td><td><span class="badge text-bg-${{h:'danger',m:'warning',l:'success'}[lvl(Math.round(r.c*100))[1]]}">${lvl(Math.round(r.c*100))[0]}</span></td></tr>`).join('');
+ $('roadBars').innerHTML=rr.map(r=>{const v=Math.round(r.c*100),k=lvl(v)[1];return `<div class="d-flex justify-content-between small"><span>${r.name}</span><span>${v}</span></div><div class="progress mb-3"><div class="progress-bar bg-${{h:'danger',m:'warning',l:'success'}[k]}" style="width:${Math.max(v,3)}%"></div></div>`}).join('');
+ const n=rr.length,sp=rr.reduce((a,r)=>a+r.spd,0),lim=rr.reduce((a,r)=>a+r.limit,0);
+ $('sVol').textContent=rr.reduce((a,r)=>a+r.vol,0).toLocaleString();$('sSpd').textContent=spdU(sp/n);
+ $('sDel').textContent=Math.round(rr.reduce((a,r)=>a+r.delay,0)/n*dk());$('sEff').textContent=Math.round(sp/lim*100)+'%';
+ const pk=[];BASE.forEach((v,i)=>{if(v>=70)pk.push(i)});$('peaks').textContent='Typical peaks (congestion index 70 or more): '+ranges(pk)+'. Selected hour '+pad(h)+' is predicted '+lvl(p[h])[0].toLowerCase()+' ('+p[h]+'/100).';
+ $('hLim').textContent='Limit '+unitS();$('hDen').textContent='Density veh/'+distU();$('hSpd').textContent='Speed '+unitS();$('hDel').textContent='Delay s/'+distU();$('uSpd').textContent=unitS();$('uDel').textContent='seconds per '+distU();
+ CSV=[['Road','Lanes','Limit '+unitS(),'Volume veh/h','Density veh/'+distU(),'Speed '+unitS(),'Delay s/'+distU()]].concat(rr.map(r=>[r.name,r.lanes,spdU(r.limit),r.vol,Math.round(r.dens*dk()),spdU(r.spd),Math.round(r.delay*dk())]));}
+fillHours($('hour'));['hour','rain','event'].forEach(id=>$(id).addEventListener('change',draw));
+$('exp').onclick=()=>{if(getRole()!=='admin')return alert('Only administrators can export.');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([CSV.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='trafficai-overview.csv';a.click()};
+draw();$('exp').disabled=getRole()!=='admin';
+</script>
+</body>
+</html>

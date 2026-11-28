@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrafficAI | Settings</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="container-fluid"><div class="row">
+  <aside class="col-lg-2 d-none d-lg-block sidebar p-3">
+    <a href="dashboard.html" class="text-white text-decoration-none fw-bold fs-5 d-block mb-4"><i class="bi bi-signpost-split-fill"></i> TrafficAI</a>
+    <ul class="nav nav-pills flex-column gap-1">
+<li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+<li class="nav-item"><a href="traffic-overview.html" class="nav-link"><i class="bi bi-car-front me-2"></i>Traffic Overview</a></li>
+<li class="nav-item"><a href="predictions.html" class="nav-link"><i class="bi bi-graph-up-arrow me-2"></i>Predictions</a></li>
+<li class="nav-item"><a href="signals.html" class="nav-link"><i class="bi bi-stoplights me-2"></i>Signal Status</a></li>
+<li class="nav-item"><a href="simulation.html" class="nav-link"><i class="bi bi-play-circle me-2"></i>Simulation</a></li>
+<li class="nav-item"><a href="features.html" class="nav-link"><i class="bi bi-grid me-2"></i>All features</a></li>
+<li class="nav-item"><a href="reports.html" class="nav-link"><i class="bi bi-file-earmark-bar-graph me-2"></i>Reports</a></li>
+<li class="nav-item"><a href="settings.html" class="nav-link active"><i class="bi bi-gear me-2"></i>Settings</a></li>
+<li class="nav-item mt-4"><a href="../index.html" class="nav-link"><i class="bi bi-box-arrow-left me-2"></i>Logout</a></li>
+    </ul>
+  </aside>
+  <main class="col-lg-10 p-0 dashboard-main">
+    <nav class="navbar dashboard-topbar shadow-sm px-3">
+      <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-label="Open menu"><i class="bi bi-list"></i></button>
+      <span class="navbar-text fw-semibold d-none d-sm-inline">Settings</span>
+      <div class="dropdown ms-auto">
+        <a href="#" class="d-flex align-items-center text-decoration-none text-dark dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-person-circle fs-4 me-2 text-brand"></i><span id="userName">Administrator</span><span id="userRole" class="badge text-bg-secondary ms-2">Admin</span></a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="settings.html">Profile</a></li>
+          <li><a class="dropdown-item" href="dashboard.html#tour">Take a tour</a></li>
+          <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="../index.html">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="p-4">
+<h3 class="fw-bold mb-1">Settings</h3>
+<p class="text-muted mb-4">System information and your preferences. Preferences are saved in this browser only.</p>
+<div class="row g-4">
+  <div class="col-lg-6"><div class="card dashboard-card"><div class="card-header">System information</div><div class="card-body"><p><strong>Project:</strong> TrafficAI</p><p><strong>System:</strong> AI-Based Traffic Congestion Prediction and Signal Optimization</p><p><strong>Version:</strong> Demonstration Interface</p><p class="mb-0"><strong>Data:</strong> Sample data only; no live traffic feeds are connected.</p></div></div></div>
+  <div class="col-lg-6"><div class="card dashboard-card"><div class="card-header">Profile and role</div><div class="card-body">
+    <div class="mb-3"><label class="form-label" for="name">Display name</label><input id="name" class="form-control" value="Administrator"></div>
+    <div class="mb-3"><label class="form-label" for="role">View as</label><select id="role" class="form-select"><option value="admin">Administrator</option><option value="public">Public user</option></select><div class="form-text">Public users cannot verify reports or export data.</div></div>
+    <div class="d-flex flex-wrap gap-2 align-items-center"><button id="save" class="btn btn-brand" type="button" disabled>Save settings</button><button id="discard" class="btn btn-outline-brand" type="button" disabled>Discard changes</button><span id="msg" class="small text-muted" role="status">No changes yet.</span></div></div></div></div>
+  <div class="col-12"><div class="card dashboard-card"><div class="card-header">Preferences</div><div class="card-body"><div class="row g-3">
+    <div class="col-md-4"><label class="form-label" for="units">Speed units</label><select id="units" class="form-select"><option value="kmh">km/h</option><option value="mph">mph</option></select></div>
+    <div class="col-md-4"><label class="form-label" for="alerts">Congestion alert level</label><select id="alerts" class="form-select"><option>Moderate and above</option><option>High only</option><option>Off</option></select></div>
+    <div class="col-md-4"><label class="form-label" for="refresh">Refresh interval</label><select id="refresh" class="form-select"><option>1 second</option><option>5 seconds</option><option>30 seconds</option></select></div></div>
+    <p class="text-muted small mt-3 mb-0">Speed units apply to Traffic Overview, the alert level to the Dashboard and Predictions, and the refresh interval to Signal Status. Nothing changes until you press Save settings, so you can try different options and discard them.</p></div></div></div>
+</div>
+    </div>
+  </main>
+</div></div>
+<div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+  <div class="offcanvas-header"><h5 class="offcanvas-title" id="mobileMenuLabel"><i class="bi bi-signpost-split-fill"></i> TrafficAI</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+  <div class="offcanvas-body"><ul class="nav flex-column">
+<li class="nav-item"><a href="dashboard.html" class="nav-link text-white"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+<li class="nav-item"><a href="traffic-overview.html" class="nav-link text-white"><i class="bi bi-car-front me-2"></i>Traffic Overview</a></li>
+<li class="nav-item"><a href="predictions.html" class="nav-link text-white"><i class="bi bi-graph-up-arrow me-2"></i>Predictions</a></li>
+<li class="nav-item"><a href="signals.html" class="nav-link text-white"><i class="bi bi-stoplights me-2"></i>Signal Status</a></li>
+<li class="nav-item"><a href="simulation.html" class="nav-link text-white"><i class="bi bi-play-circle me-2"></i>Simulation</a></li>
+<li class="nav-item"><a href="features.html" class="nav-link text-white"><i class="bi bi-grid me-2"></i>All features</a></li>
+<li class="nav-item"><a href="reports.html" class="nav-link text-white"><i class="bi bi-file-earmark-bar-graph me-2"></i>Reports</a></li>
+<li class="nav-item"><a href="settings.html" class="nav-link text-white"><i class="bi bi-gear me-2"></i>Settings</a></li>
+<li class="nav-item mt-4"><a href="../index.html" class="nav-link text-white"><i class="bi bi-box-arrow-left me-2"></i>Logout</a></li>
+  </ul></div>
+</div>
+<script src="../assets/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/assistant.js"></script>
+<script>
+const F=['units','alerts','refresh','name'];let dirty=false;
+function load(){const P=getPrefs();F.forEach(k=>{$(k).value=P[k]||$(k).options?.[0]?.value||(k==='name'?'Administrator':'')});if(!P.name)$('name').value='Administrator';$('role').value=getRole();}
+function setDirty(d){dirty=d;$('save').disabled=!d;$('discard').disabled=!d;$('msg').textContent=d?'You have unsaved changes.':'No changes yet.';}
+function save(){try{localStorage.setItem('trafficai-prefs',JSON.stringify({units:$('units').value,alerts:$('alerts').value,refresh:$('refresh').value,name:$('name').value}));localStorage.setItem('trafficai-role',$('role').value);applyProfile();setDirty(false);$('msg').textContent='Saved and applied.'}catch(e){$('msg').textContent='Could not save in this browser.'}}
+load();
+[...F,'role'].forEach(k=>{$(k).addEventListener('input',()=>setDirty(true));$(k).addEventListener('change',()=>setDirty(true))});
+$('save').onclick=save;
+$('discard').onclick=()=>{load();setDirty(false);$('msg').textContent='Changes discarded.'};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+</script>
+</body>
+</html>

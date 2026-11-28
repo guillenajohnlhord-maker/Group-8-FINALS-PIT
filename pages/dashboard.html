@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrafficAI | Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="container-fluid"><div class="row">
+  <aside class="col-lg-2 d-none d-lg-block sidebar p-3">
+    <a href="dashboard.html" class="text-white text-decoration-none fw-bold fs-5 d-block mb-4"><i class="bi bi-signpost-split-fill"></i> TrafficAI</a>
+    <ul class="nav nav-pills flex-column gap-1">
+<li class="nav-item"><a href="dashboard.html" class="nav-link active"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+<li class="nav-item"><a href="traffic-overview.html" class="nav-link"><i class="bi bi-car-front me-2"></i>Traffic Overview</a></li>
+<li class="nav-item"><a href="predictions.html" class="nav-link"><i class="bi bi-graph-up-arrow me-2"></i>Predictions</a></li>
+<li class="nav-item"><a href="signals.html" class="nav-link"><i class="bi bi-stoplights me-2"></i>Signal Status</a></li>
+<li class="nav-item"><a href="simulation.html" class="nav-link"><i class="bi bi-play-circle me-2"></i>Simulation</a></li>
+<li class="nav-item"><a href="features.html" class="nav-link"><i class="bi bi-grid me-2"></i>All features</a></li>
+<li class="nav-item"><a href="reports.html" class="nav-link"><i class="bi bi-file-earmark-bar-graph me-2"></i>Reports</a></li>
+<li class="nav-item"><a href="settings.html" class="nav-link"><i class="bi bi-gear me-2"></i>Settings</a></li>
+<li class="nav-item mt-4"><a href="../index.html" class="nav-link"><i class="bi bi-box-arrow-left me-2"></i>Logout</a></li>
+    </ul>
+  </aside>
+  <main class="col-lg-10 p-0 dashboard-main">
+    <nav class="navbar dashboard-topbar shadow-sm px-3">
+      <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-label="Open menu"><i class="bi bi-list"></i></button>
+      <span class="navbar-text fw-semibold d-none d-sm-inline">Traffic Monitoring Dashboard</span>
+      <div class="dropdown ms-auto">
+        <a href="#" class="d-flex align-items-center text-decoration-none text-dark dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-person-circle fs-4 me-2 text-brand"></i><span id="userName">Administrator</span><span id="userRole" class="badge text-bg-secondary ms-2">Admin</span></a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="settings.html">Profile</a></li>
+          <li><a class="dropdown-item" href="dashboard.html#tour">Take a tour</a></li>
+          <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="../index.html">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="p-4">
+<h3 class="fw-bold mb-1">Dashboard</h3>
+<p class="text-muted mb-4">A quick look at everything. Each card is a preview; use the button on a card to open the full page.</p>
+<div id="alertBox" class="d-none" role="alert"></div>
+<div class="d-flex align-items-center mb-2"><h5 class="fw-bold mb-0">Traffic Overview</h5><a href="traffic-overview.html" class="btn btn-sm btn-outline-brand ms-auto">Open Traffic Overview <i class="bi bi-arrow-right ms-1"></i></a></div>
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3"><a href="traffic-overview.html" class="text-reset"><div class="card stat-card"><div class="card-body d-flex justify-content-between align-items-center"><div><div class="text-muted small">Traffic Volume</div><div class="fs-3 fw-bold" id="dVol">--</div><small class="text-muted">Vehicles per hour (sample)</small></div><i class="bi bi-car-front"></i></div></div></a></div>
+  <div class="col-sm-6 col-xl-3"><a href="predictions.html" class="text-reset"><div class="card stat-card"><div class="card-body d-flex justify-content-between align-items-center"><div><div class="text-muted small">Congestion Level</div><div class="fs-3 fw-bold" id="dCong">--</div><small class="text-muted">Prediction result</small></div><i class="bi bi-graph-up-arrow"></i></div></div></a></div>
+  <div class="col-sm-6 col-xl-3"><a href="simulation.html" class="text-reset"><div class="card stat-card"><div class="card-body d-flex justify-content-between align-items-center"><div><div class="text-muted small">Signal Efficiency</div><div class="fs-3 fw-bold" id="dEff">--</div><small class="text-muted">Share of free-flow speed</small></div><i class="bi bi-stoplights"></i></div></div></a></div>
+  <div class="col-sm-6 col-xl-3"><a href="settings.html" class="text-reset"><div class="card stat-card"><div class="card-body d-flex justify-content-between align-items-center"><div><div class="text-muted small">System Status</div><div class="fs-3 fw-bold">Demo</div><small class="text-muted">Interface preview</small></div><i class="bi bi-cpu"></i></div></div></a></div>
+</div>
+<div class="row g-4 mb-4">
+  <div class="col-lg-5"><div class="card dashboard-card"><div class="card-header d-flex align-items-center"><i class="bi bi-graph-up-arrow text-brand me-2"></i>Predictions preview<a href="predictions.html" class="btn btn-sm btn-outline-brand ms-auto">View full page <i class="bi bi-arrow-right ms-1"></i></a></div>
+    <div class="card-body"><p class="text-muted small">Predicted congestion for the next 12 hours (sample model).</p><div class="bars" id="dBars"></div><p class="small text-muted mb-0">Open Predictions to change the hour, add rain or an event, and see road-by-road results.</p></div></div></div>
+  <div class="col-lg-7"><div class="card dashboard-card"><div class="card-header d-flex align-items-center"><i class="bi bi-stoplights text-brand me-2"></i>Signal Status preview<a href="signals.html" class="btn btn-sm btn-outline-brand ms-auto">View full page <i class="bi bi-arrow-right ms-1"></i></a></div>
+    <div class="card-body"><p class="text-muted small">Current signal for each approach (sample).</p>
+    <div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead class="table-light"><tr><th>Direction</th><th>Signal</th><th>Queue</th></tr></thead><tbody>
+    <tr><td>Northbound</td><td><span class="signal-light signal-green"></span>Green</td><td>4</td></tr>
+    <tr><td>Southbound</td><td><span class="signal-light signal-green"></span>Green</td><td>3</td></tr>
+    <tr><td>Eastbound</td><td><span class="signal-light signal-red"></span>Red</td><td>9</td></tr>
+    <tr><td>Westbound</td><td><span class="signal-light signal-red"></span>Red</td><td>7</td></tr></tbody></table></div></div></div></div>
+</div>
+<div class="card dashboard-card mb-4"><div class="card-header d-flex align-items-center"><i class="bi bi-bell text-brand me-2"></i>System alerts<a href="predictions.html" class="btn btn-sm btn-outline-brand ms-auto">View predictions <i class="bi bi-arrow-right ms-1"></i></a></div>
+  <div class="card-body"><ul class="reports mb-0" id="alerts"></ul><p class="text-muted small mt-2 mb-0">Alerts follow the alert level in Settings. Sample data only.</p></div></div>
+<div class="card dashboard-card mb-4"><div class="card-header d-flex align-items-center"><i class="bi bi-play-circle text-brand me-2"></i>Simulation preview<a href="simulation.html" class="btn btn-sm btn-outline-brand ms-auto">Open Simulation <i class="bi bi-arrow-right ms-1"></i></a></div>
+  <div class="card-body"><div class="row g-4 align-items-center">
+    <div class="col-md-6 col-xl-4"><div class="sim"><canvas id="sim" width="520" height="520" role="img" aria-label="Animated intersection with four approaches and changing signals."></canvas>
+      <div class="sim-bar"><div class="sim-mode" role="group" aria-label="Timing plan"><button type="button" data-mode="fixed" aria-pressed="false">Fixed timing</button><button type="button" data-mode="adaptive" aria-pressed="true">Adaptive timing</button></div><div class="sim-read"><b id="waiting">0</b>cars waiting</div></div></div></div>
+    <div class="col-md-6 col-xl-8"><p class="mb-3">Fixed timing gives each direction 10 seconds. Adaptive timing gives green to the direction with the longer queue.</p>
+      <div class="row g-3 mb-3"><div class="col-sm-4"><div class="text-muted small">Green now</div><div class="fs-4 fw-bold" id="phase">&ndash;</div></div><div class="col-sm-4"><div class="text-muted small">Avg. waiting, fixed</div><div class="fs-4 fw-bold" id="avgFixed">&ndash;</div></div><div class="col-sm-4"><div class="text-muted small">Avg. waiting, adaptive</div><div class="fs-4 fw-bold" id="avgAdaptive">&ndash;</div></div></div>
+      <p class="text-muted small mb-0">Illustration only, not project results. The full page adds queue lengths per direction and a flow efficiency score.</p></div></div></div></div>
+<div class="row g-4">
+  <div class="col-lg-6"><div class="card dashboard-card"><div class="card-header d-flex align-items-center"><i class="bi bi-file-earmark-bar-graph text-brand me-2"></i>Reports preview<a href="reports.html" class="btn btn-sm btn-outline-brand ms-auto">View full page <i class="bi bi-arrow-right ms-1"></i></a></div>
+    <div class="card-body"><p class="mb-2"><b id="dRep">0</b> community reports submitted in this browser.</p><ul class="reports mb-0" id="dRepList"></ul></div></div></div>
+  <div class="col-lg-6"><div class="card dashboard-card"><div class="card-header d-flex align-items-center"><i class="bi bi-gear text-brand me-2"></i>Settings preview<a href="settings.html" class="btn btn-sm btn-outline-brand ms-auto">View full page <i class="bi bi-arrow-right ms-1"></i></a></div>
+    <div class="card-body"><p><strong>Project:</strong> TrafficAI</p><p><strong>System:</strong> AI-Based Traffic Congestion Prediction and Signal Optimization</p><p class="mb-0"><strong>Version:</strong> Demonstration Interface</p></div></div></div>
+</div>
+
+    </div>
+  </main>
+</div></div>
+<div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+  <div class="offcanvas-header"><h5 class="offcanvas-title" id="mobileMenuLabel"><i class="bi bi-signpost-split-fill"></i> TrafficAI</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+  <div class="offcanvas-body"><ul class="nav flex-column">
+<li class="nav-item"><a href="dashboard.html" class="nav-link text-white"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+<li class="nav-item"><a href="traffic-overview.html" class="nav-link text-white"><i class="bi bi-car-front me-2"></i>Traffic Overview</a></li>
+<li class="nav-item"><a href="predictions.html" class="nav-link text-white"><i class="bi bi-graph-up-arrow me-2"></i>Predictions</a></li>
+<li class="nav-item"><a href="signals.html" class="nav-link text-white"><i class="bi bi-stoplights me-2"></i>Signal Status</a></li>
+<li class="nav-item"><a href="simulation.html" class="nav-link text-white"><i class="bi bi-play-circle me-2"></i>Simulation</a></li>
+<li class="nav-item"><a href="features.html" class="nav-link text-white"><i class="bi bi-grid me-2"></i>All features</a></li>
+<li class="nav-item"><a href="reports.html" class="nav-link text-white"><i class="bi bi-file-earmark-bar-graph me-2"></i>Reports</a></li>
+<li class="nav-item"><a href="settings.html" class="nav-link text-white"><i class="bi bi-gear me-2"></i>Settings</a></li>
+<li class="nav-item mt-4"><a href="../index.html" class="nav-link text-white"><i class="bi bi-box-arrow-left me-2"></i>Logout</a></li>
+  </ul></div>
+</div>
+<script src="../assets/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/assistant.js"></script>
+<script src="../assets/js/sim.js"></script>
+<script>
+const h=new Date().getHours(),p=predictAll(0,0);
+$('dCong').textContent=lvl(p[h])[0];showAlert(p[h],h);
+const rr=ROADS.map(r=>roadRow(r,Math.min(1,p[h]/100*r[3])));
+$('dVol').textContent=rr.reduce((a,r)=>a+r.vol,0).toLocaleString();
+$('dEff').textContent=Math.round(rr.reduce((a,r,i)=>a+r.spd,0)/ROADS.reduce((a,r)=>a+r[1],0)*100)+'%';
+$('dBars').innerHTML=Array.from({length:12},(_,k)=>{const i=(h+k)%24,v=p[i];return `<div class="bar ${lvl(v)[1]}${k===0?' now':''}" style="height:${Math.max(v,4)}%" title="${pad(i)} ${v}"><span>${k%3?'':i}</span></div>`}).join('');
+(function(){const th=({'High only':70,'Off':101}[getPrefs().alerts])||40,L=[];
+ if(th<=100){const hrs=p.map((v,i)=>v>=th?i:-1).filter(i=>i>=0);if(hrs.length)L.push([th>=70?'danger':'warning','Predicted congestion',hourRanges(hrs)+' today']);
+ getSig().forEach(s=>{const q=sigQ(s);if(sigStatus(q)[0]==='Congested')L.push(['danger','Congested intersection',s.n+' (avg. queue '+q+')'])});
+ const open=getReports().filter(r=>!r.resolved).length;if(open)L.push(['warning','Open community reports',open+' awaiting review'])}
+ $('alerts').innerHTML='';L.forEach(a=>{const li=document.createElement('li');li.className='report';const s=document.createElement('span');s.textContent=a[1]+': '+a[2];const b=document.createElement('span');b.className='badge text-bg-'+a[0];b.textContent=a[0]==='danger'?'Critical':'Warning';li.append(s,b);$('alerts').append(li)});
+ if(!L.length)$('alerts').innerHTML='<li class="report text-muted">No active alerts.</li>';})();
+const R=getReports();$('dRep').textContent=R.length;
+$('dRepList').innerHTML=R.slice(0,3).map(r=>`<li class="report"><span>${r.type} at ${r.where.replace(/[<>&]/g,'')}</span><span class="chip ${r.ok?'live':'plan'}">${r.ok?'Verified':'Unverified'}</span></li>`).join('')||'<li class="report text-muted">No reports yet.</li>';
+</script>
+<script src="../assets/js/tour.js"></script>
+</body>
+</html>

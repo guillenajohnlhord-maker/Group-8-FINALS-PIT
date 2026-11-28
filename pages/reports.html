@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrafficAI | Reports</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="container-fluid"><div class="row">
+  <aside class="col-lg-2 d-none d-lg-block sidebar p-3">
+    <a href="dashboard.html" class="text-white text-decoration-none fw-bold fs-5 d-block mb-4"><i class="bi bi-signpost-split-fill"></i> TrafficAI</a>
+    <ul class="nav nav-pills flex-column gap-1">
+<li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+<li class="nav-item"><a href="traffic-overview.html" class="nav-link"><i class="bi bi-car-front me-2"></i>Traffic Overview</a></li>
+<li class="nav-item"><a href="predictions.html" class="nav-link"><i class="bi bi-graph-up-arrow me-2"></i>Predictions</a></li>
+<li class="nav-item"><a href="signals.html" class="nav-link"><i class="bi bi-stoplights me-2"></i>Signal Status</a></li>
+<li class="nav-item"><a href="simulation.html" class="nav-link"><i class="bi bi-play-circle me-2"></i>Simulation</a></li>
+<li class="nav-item"><a href="features.html" class="nav-link"><i class="bi bi-grid me-2"></i>All features</a></li>
+<li class="nav-item"><a href="reports.html" class="nav-link active"><i class="bi bi-file-earmark-bar-graph me-2"></i>Reports</a></li>
+<li class="nav-item"><a href="settings.html" class="nav-link"><i class="bi bi-gear me-2"></i>Settings</a></li>
+<li class="nav-item mt-4"><a href="../index.html" class="nav-link"><i class="bi bi-box-arrow-left me-2"></i>Logout</a></li>
+    </ul>
+  </aside>
+  <main class="col-lg-10 p-0 dashboard-main">
+    <nav class="navbar dashboard-topbar shadow-sm px-3">
+      <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-label="Open menu"><i class="bi bi-list"></i></button>
+      <span class="navbar-text fw-semibold d-none d-sm-inline">Reports</span>
+      <div class="dropdown ms-auto">
+        <a href="#" class="d-flex align-items-center text-decoration-none text-dark dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-person-circle fs-4 me-2 text-brand"></i><span id="userName">Administrator</span><span id="userRole" class="badge text-bg-secondary ms-2">Admin</span></a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="settings.html">Profile</a></li>
+          <li><a class="dropdown-item" href="dashboard.html#tour">Take a tour</a></li>
+          <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="../index.html">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="p-4">
+<h3 class="fw-bold mb-1">Reports</h3>
+<p class="text-muted mb-4">Submit road-condition reports, verify them as an administrator, and export the list.</p>
+<div class="panel mb-4"><div class="row g-4"><div class="col-lg-5"><h5 class="fw-bold">Report a road condition</h5>
+  <form id="rform"><div class="mb-3"><label for="rtype" class="form-label">Type</label><select id="rtype" class="form-select"><option>Traffic jam</option><option>Accident</option><option>Road hazard</option><option>Flooded road</option><option>Road construction</option><option>Broken traffic light</option></select></div>
+  <div class="mb-3"><label for="rwhere" class="form-label">Location</label><input id="rwhere" class="form-control" placeholder="Street or landmark"></div>
+  <button class="btn btn-brand" type="submit">Submit report</button></form></div>
+  <div class="col-lg-7"><div class="d-flex flex-wrap gap-2 justify-content-between mb-2"><h5 class="fw-bold mb-0">Submitted reports</h5>
+   <div class="d-flex gap-2"><select id="filter" class="form-select form-select-sm w-auto" aria-label="Filter"><option value="all">All</option><option value="ok">Verified</option><option value="no">Unverified</option></select><button id="exp" class="btn btn-sm btn-brand" type="button">Export CSV</button></div></div>
+  <div class="alert alert-success py-2 mb-2" id="notice" role="status">Notifications appear here.</div><ul class="reports" id="list"></ul>
+  <p class="text-muted small mb-0">Stored in this browser only. Verification is a demo of the admin step; change your role in Settings.</p></div></div></div>
+<div class="row g-3 mb-4"><div class="col-sm-4"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Total</div><div class="fs-3 fw-bold" id="cT">0</div></div></div></div><div class="col-sm-4"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Verified</div><div class="fs-3 fw-bold" id="cV">0</div></div></div></div><div class="col-sm-4"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Unverified</div><div class="fs-3 fw-bold" id="cU">0</div></div></div></div></div>
+<div class="card dashboard-card mb-4"><div class="card-header">Incident management <span class="badge text-bg-secondary ms-1">Administrators</span></div><div class="card-body" id="inc"></div></div>
+<div class="card dashboard-card mb-4"><div class="card-header">Congestion history</div><div class="card-body"><div class="row g-4"><div class="col-lg-5"><h6 class="fw-bold">Daily average, last 7 days</h6><div class="bars" id="dayBars" role="img" aria-label="Average congestion for each day of the week"></div><p class="small text-muted mt-2 mb-0">Taller and redder means busier.</p></div>
+ <div class="col-lg-7"><div class="d-flex flex-wrap gap-2 align-items-center mb-2"><h6 class="fw-bold mb-0">Hourly view</h6><select id="day" class="form-select form-select-sm w-auto" style="min-width:90px" aria-label="Day"></select></div><div class="bars" id="hrBars" role="img" aria-label="Congestion by hour for the selected day"></div><p class="fw-bold mt-2 mb-0" id="histNote"></p></div></div>
+ <p class="text-muted small mt-3 mb-0">Sample history generated from the typical daily pattern, not measured data.</p></div></div>
+<div class="card dashboard-card mb-2" id="reportCard"><div class="card-header">Traffic analytics report</div><div class="card-body">
+ <div class="d-flex flex-wrap gap-2 align-items-center mb-3 no-print"><select id="period" class="form-select form-select-sm w-auto" style="min-width:190px" aria-label="Report period"><option value="today">Today (predicted)</option><option value="week">Last 7 days (sample)</option></select><button id="gen" type="button" class="btn btn-sm btn-brand">Generate report</button><button id="repCsv" type="button" class="btn btn-sm btn-outline-brand">Download CSV</button><button id="repPrint" type="button" class="btn btn-sm btn-outline-brand">Print / save as PDF</button></div>
+ <div class="table-responsive"><table class="table mb-0"><tbody id="repOut"></tbody></table></div><p class="text-muted small mt-2 mb-0">Built from sample data, the signal settings and the community reports in this browser.</p></div></div>
+    </div>
+  </main>
+</div></div>
+<div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+  <div class="offcanvas-header"><h5 class="offcanvas-title" id="mobileMenuLabel"><i class="bi bi-signpost-split-fill"></i> TrafficAI</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+  <div class="offcanvas-body"><ul class="nav flex-column">
+<li class="nav-item"><a href="dashboard.html" class="nav-link text-white"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+<li class="nav-item"><a href="traffic-overview.html" class="nav-link text-white"><i class="bi bi-car-front me-2"></i>Traffic Overview</a></li>
+<li class="nav-item"><a href="predictions.html" class="nav-link text-white"><i class="bi bi-graph-up-arrow me-2"></i>Predictions</a></li>
+<li class="nav-item"><a href="signals.html" class="nav-link text-white"><i class="bi bi-stoplights me-2"></i>Signal Status</a></li>
+<li class="nav-item"><a href="simulation.html" class="nav-link text-white"><i class="bi bi-play-circle me-2"></i>Simulation</a></li>
+<li class="nav-item"><a href="features.html" class="nav-link text-white"><i class="bi bi-grid me-2"></i>All features</a></li>
+<li class="nav-item"><a href="reports.html" class="nav-link text-white"><i class="bi bi-file-earmark-bar-graph me-2"></i>Reports</a></li>
+<li class="nav-item"><a href="settings.html" class="nav-link text-white"><i class="bi bi-gear me-2"></i>Settings</a></li>
+<li class="nav-item mt-4"><a href="../index.html" class="nav-link text-white"><i class="bi bi-box-arrow-left me-2"></i>Logout</a></li>
+  </ul></div>
+</div>
+<script src="../assets/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/assistant.js"></script>
+<script>
+let R=getReports();const save=()=>{try{localStorage.setItem('trafficai-reports',JSON.stringify(R))}catch(e){}};
+function show(){const f=$('filter').value,ul=$('list');ul.innerHTML='';const admin=getRole()==='admin';
+ R.forEach((r,i)=>{if(f==='ok'&&!r.ok||f==='no'&&r.ok)return;const li=document.createElement('li');li.className='report';const s=document.createElement('span');s.textContent=`${r.type} at ${r.where} (${r.time})`;
+  const b=document.createElement('button');b.className='btn btn-sm '+(r.ok?'btn-brand':'btn-outline-brand');b.textContent=r.ok?'Verified':'Verify (admin)';b.disabled=!admin;b.title=admin?'':'Administrators only';b.onclick=()=>{r.ok=!r.ok;save();show()};li.append(s,b);ul.append(li)});
+ if(!ul.children.length)ul.innerHTML='<li class="report text-muted">No reports to show.</li>';
+ $('cT').textContent=R.length;$('cV').textContent=R.filter(r=>r.ok).length;$('cU').textContent=R.filter(r=>!r.ok).length;panel();}
+$('rform').addEventListener('submit',e=>{e.preventDefault();const w=$('rwhere').value.trim()||'Unspecified location',ty=$('rtype').value;
+ R.unshift({type:ty,where:w,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),ok:false});save();show();$('notice').textContent=`Notification: ${ty} reported at ${w}.`;e.target.reset()});
+$('filter').addEventListener('change',show);
+$('exp').onclick=()=>{if(getRole()!=='admin')return alert('Only administrators can export.');const rows=[['Type','Location','Time','Verified']].concat(R.map(r=>[r.type,'"'+r.where.replace(/"/g,'""')+'"',r.time,r.ok?'yes':'no']));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='trafficai-reports.csv';a.click()};
+
+function panel(){const box=$('inc');if(getRole()!=='admin'){box.innerHTML='<p class="text-muted mb-0">Administrators only. Switch your role in Settings.</p>';return}
+ if(!R.length){box.innerHTML='<p class="text-muted mb-0">No incidents to manage yet. Submit a report above to try it.</p>';return}
+ const t=document.createElement('table');t.className='table table-sm align-middle mb-0';t.innerHTML='<thead class="table-light"><tr><th>Incident</th><th>Location</th><th>Time</th><th>Status</th><th></th></tr></thead>';
+ const tb=document.createElement('tbody');
+ R.forEach((r,i)=>{const tr=document.createElement('tr'),st=r.resolved?['Resolved','secondary']:r.ok?['Verified','success']:['Open','warning'];
+  [r.type,r.where,r.time].forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.append(td)});
+  const s=document.createElement('td');s.innerHTML=`<span class="badge text-bg-${st[1]}">${st[0]}</span>`;tr.append(s);
+  const a=document.createElement('td');a.className='text-end text-nowrap';
+  const mk=(txt,fn,cls)=>{const b=document.createElement('button');b.type='button';b.className='btn btn-sm '+cls+' ms-1';b.textContent=txt;b.onclick=fn;a.append(b)};
+  mk(r.ok?'Unverify':'Verify',()=>{r.ok=!r.ok;save();show()},'btn-outline-brand');
+  mk(r.resolved?'Reopen':'Resolve',()=>{r.resolved=!r.resolved;save();show()},'btn-outline-brand');
+  mk('Delete',()=>{R.splice(i,1);save();show()},'btn-outline-danger');
+  tr.append(a);tb.append(tr)});
+ t.append(tb);const w=document.createElement('div');w.className='table-responsive';w.append(t);box.innerHTML='';box.append(w)}
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],DF=[1,1.05,1.02,1.08,1.2,.75,.6],dayData=d=>BASE.map(v=>Math.min(100,Math.round(v*DF[d]))),avg=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length);
+DAYS.forEach((d,i)=>$('day').add(new Option(d,i)));$('day').value=(new Date().getDay()+6)%7;
+function hist(){const d=+$('day').value,avgs=DAYS.map((_,k)=>avg(dayData(k)));
+ $('dayBars').innerHTML=avgs.map((v,k)=>`<div class="bar ${lvl(v)[1]}${k===d?' now':''}" style="height:${Math.max(v,4)}%" title="${DAYS[k]} ${v}"><span>${DAYS[k]}</span></div>`).join('');
+ const h=dayData(d);$('hrBars').innerHTML=h.map((v,i)=>`<div class="bar ${lvl(v)[1]}" style="height:${Math.max(v,4)}%" title="${pad(i)} ${v}"><span>${i%3?'':i}</span></div>`).join('');
+ const pk=Math.max(...h);$('histNote').textContent=DAYS[d]+': peak '+pk+'/100 at '+h.map((v,i)=>v===pk?pad(i):null).filter(Boolean).join(', ')+'.'}
+$('day').addEventListener('change',hist);
+let REP=[];
+function report(){const p=predictAll(0,0),pk=Math.max(...p),pkH=p.map((v,i)=>v===pk?i:-1).filter(i=>i>=0),roads=ROADS.map(r=>[r[0],Math.round(pk*r[3])]).sort((a,b)=>b[1]-a[1]).map(r=>[r[0],Math.min(100,r[1])]),sig=getSig(),cong=sig.filter(s=>sigStatus(sigQ(s))[0]==='Congested').length;let rows;
+ if($('period').value==='today')rows=[['Period','Today (predicted)'],['Average congestion index',avg(p)+'/100'],['Peak hour(s)',pkH.map(pad).join(', ')+' ('+pk+'/100)'],['Hours at High level',p.filter(v=>v>=70).length+' h'],['Busiest road at peak',roads[0][0]+' ('+roads[0][1]+'/100)']];
+ else{const av=DAYS.map((_,d)=>avg(dayData(d))),hi=av.indexOf(Math.max(...av)),lo=av.indexOf(Math.min(...av));rows=[['Period','Last 7 days (sample)'],['Average congestion index',avg(av)+'/100'],['Busiest day',DAYS[hi]+' ('+av[hi]+'/100)'],['Calmest day',DAYS[lo]+' ('+av[lo]+'/100)'],['Busiest road at a typical peak',roads[0][0]+' ('+roads[0][1]+'/100)']]}
+ rows.push(['Intersections congested',cong+' of '+sig.length],['Community reports (open / total)',R.filter(r=>!r.resolved).length+' / '+R.length],['Generated',new Date().toLocaleString()]);
+ REP=rows;$('repOut').innerHTML='';rows.forEach(([k,v])=>{const tr=document.createElement('tr'),a=document.createElement('th'),b=document.createElement('td');a.textContent=k;b.textContent=v;tr.append(a,b);$('repOut').append(tr)})}
+$('gen').onclick=report;$('period').addEventListener('change',report);
+$('repCsv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([REP.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='trafficai-analytics-report.csv';a.click()};
+$('repPrint').onclick=()=>{document.body.classList.add('printing-report');window.print()};window.addEventListener('afterprint',()=>document.body.classList.remove('printing-report'));
+hist();report();
+show();$('exp').disabled=getRole()!=='admin';
+</script>
+</body>
+</html>

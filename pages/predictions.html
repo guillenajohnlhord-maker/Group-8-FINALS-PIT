@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrafficAI | Predictions</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="container-fluid"><div class="row">
+  <aside class="col-lg-2 d-none d-lg-block sidebar p-3">
+    <a href="dashboard.html" class="text-white text-decoration-none fw-bold fs-5 d-block mb-4"><i class="bi bi-signpost-split-fill"></i> TrafficAI</a>
+    <ul class="nav nav-pills flex-column gap-1">
+<li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+<li class="nav-item"><a href="traffic-overview.html" class="nav-link"><i class="bi bi-car-front me-2"></i>Traffic Overview</a></li>
+<li class="nav-item"><a href="predictions.html" class="nav-link active"><i class="bi bi-graph-up-arrow me-2"></i>Predictions</a></li>
+<li class="nav-item"><a href="signals.html" class="nav-link"><i class="bi bi-stoplights me-2"></i>Signal Status</a></li>
+<li class="nav-item"><a href="simulation.html" class="nav-link"><i class="bi bi-play-circle me-2"></i>Simulation</a></li>
+<li class="nav-item"><a href="features.html" class="nav-link"><i class="bi bi-grid me-2"></i>All features</a></li>
+<li class="nav-item"><a href="reports.html" class="nav-link"><i class="bi bi-file-earmark-bar-graph me-2"></i>Reports</a></li>
+<li class="nav-item"><a href="settings.html" class="nav-link"><i class="bi bi-gear me-2"></i>Settings</a></li>
+<li class="nav-item mt-4"><a href="../index.html" class="nav-link"><i class="bi bi-box-arrow-left me-2"></i>Logout</a></li>
+    </ul>
+  </aside>
+  <main class="col-lg-10 p-0 dashboard-main">
+    <nav class="navbar dashboard-topbar shadow-sm px-3">
+      <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-label="Open menu"><i class="bi bi-list"></i></button>
+      <span class="navbar-text fw-semibold d-none d-sm-inline">Congestion Predictions</span>
+      <div class="dropdown ms-auto">
+        <a href="#" class="d-flex align-items-center text-decoration-none text-dark dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-person-circle fs-4 me-2 text-brand"></i><span id="userName">Administrator</span><span id="userRole" class="badge text-bg-secondary ms-2">Admin</span></a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="settings.html">Profile</a></li>
+          <li><a class="dropdown-item" href="dashboard.html#tour">Take a tour</a></li>
+          <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="../index.html">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="p-4">
+<h3 class="fw-bold mb-1">Predictions</h3>
+<p class="text-muted mb-4">Predicted congestion for every hour of the day, adjusted for weather and events.</p>
+<div id="alertBox" class="d-none" role="alert"></div>
+<div class="panel mb-4"><div class="row g-4"><div class="col-lg-7">
+  <h5 class="fw-bold">Congestion prediction by hour</h5>
+  <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+    <label class="d-flex align-items-center gap-2">Hour <select id="hour" class="form-select form-select-sm w-auto"></select></label>
+    <label class="d-flex align-items-center gap-2"><input type="checkbox" class="form-check-input mt-0" id="rain"> Heavy rain</label>
+    <label class="d-flex align-items-center gap-2"><input type="checkbox" class="form-check-input mt-0" id="event"> Evening event</label></div>
+  <div class="bars" id="bars" role="img" aria-label="Predicted congestion for each hour of the day"></div>
+  <p class="fw-bold mt-2 mb-0" id="out"></p></div>
+  <div class="col-lg-5"><h5 class="fw-bold">Congestion heatmap</h5><div class="heat" id="heat"></div></div></div></div>
+<div class="row g-4 mb-4">
+  <div class="col-lg-5"><div class="card dashboard-card"><div class="card-header">Level distribution (24 hours)</div><div class="card-body">
+    <div class="d-flex justify-content-between mb-1"><span>Low</span><span class="badge text-bg-success" id="nL"></span></div><div class="progress mb-3"><div class="progress-bar bg-success" id="pL"></div></div>
+    <div class="d-flex justify-content-between mb-1"><span>Moderate</span><span class="badge text-bg-warning" id="nM"></span></div><div class="progress mb-3"><div class="progress-bar bg-warning" id="pM"></div></div>
+    <div class="d-flex justify-content-between mb-1"><span>High</span><span class="badge text-bg-danger" id="nH"></span></div><div class="progress"><div class="progress-bar bg-danger" id="pH"></div></div></div></div></div>
+  <div class="col-lg-7"><div class="card dashboard-card"><div class="card-header">What changes the prediction</div><div class="card-body">
+    <ul class="mb-0"><li><b>Time of day:</b> the base pattern has a morning peak around 08:00 and an evening peak around 18:00.</li><li><b>Heavy rain:</b> raises every hour by about 18%.</li><li><b>Evening event:</b> adds 18 points between 17:00 and 21:00.</li><li><b>Road factor:</b> busier roads such as Center Ave scale the city-wide value up; quieter ones such as Hill St scale it down.</li></ul></div></div></div>
+</div>
+<div class="card dashboard-card mb-2"><div class="card-header">Best and worst times today</div><div class="card-body"><p class="mb-1" id="best"></p><p class="mb-2" id="worst"></p><p class="text-muted small mb-0">Sample data and a simple rule-based model, not a trained AI model or project results.</p></div></div>
+    </div>
+  </main>
+</div></div>
+<div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+  <div class="offcanvas-header"><h5 class="offcanvas-title" id="mobileMenuLabel"><i class="bi bi-signpost-split-fill"></i> TrafficAI</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+  <div class="offcanvas-body"><ul class="nav flex-column">
+<li class="nav-item"><a href="dashboard.html" class="nav-link text-white"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+<li class="nav-item"><a href="traffic-overview.html" class="nav-link text-white"><i class="bi bi-car-front me-2"></i>Traffic Overview</a></li>
+<li class="nav-item"><a href="predictions.html" class="nav-link text-white"><i class="bi bi-graph-up-arrow me-2"></i>Predictions</a></li>
+<li class="nav-item"><a href="signals.html" class="nav-link text-white"><i class="bi bi-stoplights me-2"></i>Signal Status</a></li>
+<li class="nav-item"><a href="simulation.html" class="nav-link text-white"><i class="bi bi-play-circle me-2"></i>Simulation</a></li>
+<li class="nav-item"><a href="features.html" class="nav-link text-white"><i class="bi bi-grid me-2"></i>All features</a></li>
+<li class="nav-item"><a href="reports.html" class="nav-link text-white"><i class="bi bi-file-earmark-bar-graph me-2"></i>Reports</a></li>
+<li class="nav-item"><a href="settings.html" class="nav-link text-white"><i class="bi bi-gear me-2"></i>Settings</a></li>
+<li class="nav-item mt-4"><a href="../index.html" class="nav-link text-white"><i class="bi bi-box-arrow-left me-2"></i>Logout</a></li>
+  </ul></div>
+</div>
+<script src="../assets/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/assistant.js"></script>
+<script>
+const RD=[['Main St',1],['Ring Rd',1.1],['Harbor Ave',.8],['Mill Rd',.6],['Hill St',.9],['Park Ave',.7]];
+function draw(){const h=+$('hour').value,p=predictAll(+$('rain').checked,+$('event').checked);
+ $('bars').innerHTML=p.map((v,i)=>`<div class="bar ${lvl(v)[1]}${i===h?' now':''}" style="height:${Math.max(v,4)}%" title="${pad(i)} ${v}"><span>${i%3?'':i}</span></div>`).join('');
+ $('out').textContent=`${pad(h)} predicted congestion: ${p[h]}/100 (${lvl(p[h])[0]})`;showAlert(p[h],h);
+ $('heat').innerHTML=RD.map(([n,f])=>{const v=Math.min(100,Math.round(p[h]*f));return `<div class="tile ${lvl(v)[1]}"><b>${n}</b>${lvl(v)[0]} (${v})</div>`}).join('');
+ const c={l:0,m:0,h:0};p.forEach(v=>c[lvl(v)[1]]++);
+ [['L','l'],['M','m'],['H','h']].forEach(([a,b])=>{$('n'+a).textContent=c[b]+' h';$('p'+a).style.width=(c[b]/24*100)+'%'});
+ const mn=Math.min(...p),mx=Math.max(...p);
+ $('best').innerHTML='<b>Calmest:</b> '+p.map((v,i)=>v===mn?pad(i):null).filter(Boolean).join(', ')+' ('+mn+'/100)';
+ $('worst').innerHTML='<b>Busiest:</b> '+p.map((v,i)=>v===mx?pad(i):null).filter(Boolean).join(', ')+' ('+mx+'/100)';}
+fillHours($('hour'));['hour','rain','event'].forEach(id=>$(id).addEventListener('change',draw));draw();
+</script>
+</body>
+</html>

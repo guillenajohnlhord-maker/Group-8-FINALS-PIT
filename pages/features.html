@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrafficAI | Features</title>
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="../assets/css/bootstrap.min.css" rel="stylesheet"><link href="../assets/css/bootstrap-icons.min.css" rel="stylesheet"><link href="../assets/css/style.css" rel="stylesheet"></head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top"><div class="container">
+  <a class="navbar-brand" href="dashboard.html"><i class="bi bi-signpost-split-fill"></i>TrafficAI</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Open menu"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="nav"><ul class="navbar-nav ms-auto align-items-lg-center">
+    <li class="nav-item"><a class="nav-link" href="dashboard.html">Home</a></li>
+    <li class="nav-item ms-lg-3"><label class="d-flex align-items-center gap-2 mb-0 fw-bold small">View as <select id="role" class="form-select form-select-sm w-auto"><option value="admin">Administrator</option><option value="public">Public user</option></select></label></li></ul></div></div></nav>
+<main class="container py-5">
+  <h1 class="section-title">TrafficAI features</h1>
+  <p class="section-description mb-4">All 68 planned features in four categories. Cards marked Live demo run in this page with sample data; the rest are planned.</p>
+  <div class="d-flex flex-wrap gap-3 align-items-center mb-4">
+    <ul class="nav nav-pills pills" role="tablist"><li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#c0" type="button" role="tab" id="p0"></button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#c1" type="button" role="tab" id="p1"></button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#c2" type="button" role="tab" id="p2"></button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#c3" type="button" role="tab" id="p3"></button></li></ul>
+    <input id="q" type="search" class="form-control w-auto" placeholder="Search all features" aria-label="Search features"></div>
+  <div class="tab-content"><div class="tab-pane fade show active" id="c0" role="tabpanel">
+  <h2 class="section-title" id="t0"></h2><p class="section-description" id="d0"></p><p class="text-muted small" id="count0"></p>
+  <div class="panel mb-4"><div class="row g-4"><div class="col-lg-7">
+    <h3 class="h5">Congestion prediction by hour</h3>
+    <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+      <label class="d-flex align-items-center gap-2">Hour <select id="hour" class="form-select form-select-sm w-auto"></select></label>
+      <label class="form-check-label d-flex align-items-center gap-2"><input type="checkbox" class="form-check-input mt-0" id="rain"> Heavy rain</label>
+      <label class="form-check-label d-flex align-items-center gap-2"><input type="checkbox" class="form-check-input mt-0" id="event"> Evening event</label></div>
+    <div class="bars" id="bars" role="img" aria-label="Predicted congestion for each hour of the day"></div>
+    <p class="fw-bold mt-2 mb-0" id="predOut"></p></div>
+  <div class="col-lg-5"><h3 class="h5">Congestion heatmap</h3><div class="heat" id="heat"></div></div></div>
+  <p class="text-muted small mt-3 mb-0">Sample data and a simple rule-based model, not a trained AI model or project results.</p></div>
+  <div class="panel mb-4"><div class="d-flex flex-wrap justify-content-between gap-2 mb-2"><h3 class="h5 mb-0">Network analytics</h3><div class="d-flex gap-2"><button id="spk" type="button" class="btn btn-sm btn-outline-brand">Simulate unusual traffic</button><button id="exp" type="button" class="btn btn-sm btn-brand">Export CSV</button></div></div>
+  <p id="metrics" class="fw-bold mb-1"></p><p id="patterns" class="mb-3"></p>
+  <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Road</th><th>Limit km/h</th><th>Volume veh/h</th><th>Density veh/km</th><th>Speed km/h</th><th>Delay s/km</th><th>Status</th></tr></thead><tbody id="stats"></tbody></table></div>
+  <p class="text-muted small mb-0">Computed from the sample network, not measured data. Export is for administrators.</p></div>
+  <div class="fgrid" id="grid0"></div></div><div class="tab-pane fade" id="c1" role="tabpanel">
+  <h2 class="section-title" id="t1"></h2><p class="section-description" id="d1"></p><p class="text-muted small" id="count1"></p>
+  <div class="panel mb-4"><div class="row g-2 mb-3"><div class="col-6 col-md-2"><label class="form-label small mb-1" for="from">From</label><select id="from" class="form-select form-select-sm"></select></div><div class="col-6 col-md-2"><label class="form-label small mb-1" for="to">To</label><select id="to" class="form-select form-select-sm"></select></div><div class="col-6 col-md-2"><label class="form-label small mb-1" for="via1">Stop 1</label><select id="via1" class="form-select form-select-sm"></select></div><div class="col-6 col-md-2"><label class="form-label small mb-1" for="via2">Stop 2</label><select id="via2" class="form-select form-select-sm"></select></div><div class="col-6 col-md-2"><label class="form-label small mb-1" for="mode">Mode</label><select id="mode" class="form-select form-select-sm"><option value="drive">Drive, fastest</option><option value="fuel">Drive, fuel-efficient</option><option value="walk">Walk</option><option value="transit">Public transport</option></select></div><div class="col-6 col-md-2"><label class="form-label small mb-1" for="dep">Depart at</label><select id="dep" class="form-select form-select-sm"></select></div></div>
+  <div class="layers d-flex flex-wrap gap-3 mb-3">
+    <label><input type="checkbox" id="lTraf" checked> Traffic</label><label><input type="checkbox" id="lInc" checked> Incidents</label><label><input type="checkbox" id="lClose" checked> Closures</label>
+    <label><input type="checkbox" id="lSpeed"> Speed limits</label><label><input type="checkbox" id="lSat"> Satellite (placeholder image)</label><label><input type="checkbox" id="closeMode"> Close or reopen roads (admin)</label></div>
+  <div class="row g-3"><div class="col-lg-8"><svg id="map" viewBox="0 0 600 360" role="img" aria-label="Interactive road map. Click a road for lane details."></svg></div>
+    <div class="col-lg-4"><div id="routes"></div><div class="d-flex gap-2 my-2"><button id="saveR" type="button" class="btn btn-sm btn-brand">Save route</button><button id="shareR" type="button" class="btn btn-sm btn-outline-brand">Share trip</button></div><div id="info" class="small text-muted" role="status">Click a road for its limit, lanes and lane guidance.</div></div></div>
+  <p class="text-muted small mt-3 mb-0">A sample road network with routing that reads the prediction from the Traffic Intelligence tab, so rain, events and departure time change the routes. Not real map data.</p></div>
+  <div class="fgrid" id="grid1"></div></div><div class="tab-pane fade" id="c2" role="tabpanel">
+  <h2 class="section-title" id="t2"></h2><p class="section-description" id="d2"></p><p class="text-muted small" id="count2"></p>
+  <div class="panel mb-4"><div class="row g-4 align-items-center"><div class="col-lg-6"><div class="sim">
+    <canvas id="sim" width="520" height="520" role="img" aria-label="Animated intersection with changing signals"></canvas>
+    <div class="sim-bar"><div class="sim-mode" role="group" aria-label="Timing plan"><button type="button" data-mode="fixed" aria-pressed="false">Fixed timing</button><button type="button" data-mode="adaptive" aria-pressed="true">Adaptive timing</button></div>
+    <div class="sim-read"><b id="waiting">0</b>cars waiting</div></div></div></div>
+  <div class="col-lg-6"><div class="row g-3 mb-3">
+    <div class="col-6 col-md-3"><div class="text-muted small">North queue</div><div class="fs-4 fw-bold" id="qN">0</div></div>
+    <div class="col-6 col-md-3"><div class="text-muted small">South queue</div><div class="fs-4 fw-bold" id="qS">0</div></div>
+    <div class="col-6 col-md-3"><div class="text-muted small">East queue</div><div class="fs-4 fw-bold" id="qE">0</div></div>
+    <div class="col-6 col-md-3"><div class="text-muted small">West queue</div><div class="fs-4 fw-bold" id="qW">0</div></div>
+    <div class="col-6"><div class="text-muted small">Green now</div><div class="fs-4 fw-bold" id="phase">&ndash;</div></div>
+    <div class="col-6"><div class="text-muted small">Flow efficiency score</div><div class="fs-4 fw-bold" id="score">Run both plans</div></div>
+    <div class="col-6"><div class="text-muted small">Avg. waiting, fixed</div><div class="fs-5 fw-bold" id="avgFixed">&ndash;</div></div>
+    <div class="col-6"><div class="text-muted small">Avg. waiting, adaptive</div><div class="fs-5 fw-bold" id="avgAdaptive">&ndash;</div></div></div>
+  <p class="text-muted small mb-3">The score is how much lower average waiting is under adaptive timing than fixed timing. Run each plan for a minute, then compare. Illustration only.</p>
+  <img src="../assets/images/placeholder-cctv.svg" class="w-100 rounded" alt="CCTV placeholder"></div></div></div>
+  <div class="fgrid" id="grid2"></div></div><div class="tab-pane fade" id="c3" role="tabpanel">
+  <h2 class="section-title" id="t3"></h2><p class="section-description" id="d3"></p><p class="text-muted small" id="count3"></p>
+  <div class="panel mb-4"><div class="row g-4"><div class="col-lg-5"><h3 class="h5">Report a road condition</h3>
+  <form id="rform"><div class="mb-3"><label for="rtype" class="form-label">Type</label><select id="rtype" class="form-select"><option>Traffic jam</option><option>Accident</option><option>Road hazard</option><option>Flooded road</option><option>Road construction</option><option>Broken traffic light</option></select></div>
+  <div class="mb-3"><label for="rwhere" class="form-label">Location</label><input id="rwhere" class="form-control" placeholder="Street or landmark"></div>
+  <button class="btn btn-brand" type="submit">Submit report</button></form></div>
+  <div class="col-lg-7"><h3 class="h5">Submitted reports</h3><div class="alert alert-success py-2 mb-2" id="notice" role="status">Notifications appear here.</div><ul class="reports" id="reports"></ul>
+  <p class="text-muted small mb-0">Stored in this browser only. Verification is a demo of the admin step, with no real accounts.</p></div></div></div>
+  <div class="panel mb-4"><h3 class="h5">Saved routes</h3><ul class="reports" id="saved"></ul><p class="text-muted small mb-0">Save routes from the Navigation &amp; Mapping tab. Stored in this browser only. Reported incidents also appear on that map.</p></div>
+  <div class="fgrid" id="grid3"></div></div></div>
+</main>
+<footer><div class="container text-center"><small class="text-white-50">&copy; 2026 TrafficAI. Academic project.</small></div></footer>
+<script src="../assets/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/sim.js"></script>
+<script src="../assets/js/features.js"></script>
+<script>CATS.forEach((c,i)=>{document.getElementById("p"+i).textContent=c.t;document.getElementById("t"+i).textContent=c.t;document.getElementById("d"+i).textContent=c.d;});</script>
+</body></html>
